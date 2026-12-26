@@ -538,6 +538,7 @@ export default function App() {
                   <h2 id="projects-title">Explore our <em>projects.</em></h2>
                 </div>
                 <button type="button" className="projects-close" onClick={() => setProjectsOpen(false)} aria-label="Close projects">×</button>
+
               </div>
               <div className="projects-toolbar">
                 <span>Selected work</span>
