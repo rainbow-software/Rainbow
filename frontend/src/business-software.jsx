@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import rainbowLogo from './assets/rainbow-logo.png';
+import SiteFooter from './SiteFooter.jsx';
 import './index.css';
 import './App.css';
 import './service-page.css';
@@ -23,7 +24,8 @@ const WORKFLOW = [
 
 export default function BusinessSoftwarePage() {
   return (
-    <div className="site service-detail-page">
+    <div className="site service-detail-page" id="top">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="/" aria-label="Rainbow home">
           <img className="brand-logo" src={rainbowLogo} alt="Rainbow Software" />
@@ -31,19 +33,23 @@ export default function BusinessSoftwarePage() {
         <div className="nav-links">
           <a href="/#services">Services</a>
           <a href="/#about">About us</a>
-          <a className="nav-button" href="/quote.html">Get a Quote</a>
+          <a className="nav-button" href="/quote.html">Get a quote</a>
         </div>
       </nav>
 
-      <main>
+      <main id="main-content">
         <section className="service-page-hero">
           <div className="service-page-hero-copy">
             <span className="section-kicker">Software solutions</span>
             <h1>Business software</h1>
             <p>We build software that saves time and reduces manual work.</p>
             <a className="button button-primary" href="/quote.html">
-              Get a Quote <span aria-hidden="true">→</span>
+              Request a proposal <span aria-hidden="true">→</span>
             </a>
+          </div>
+          <div className="service-page-hero-summary" aria-label="Software service summary">
+            <strong>Built for your workflow</strong>
+            <span>Web · Mobile · Business systems</span>
           </div>
         </section>
 
@@ -71,14 +77,19 @@ export default function BusinessSoftwarePage() {
             </ol>
           </div>
         </section>
+
+        <section className="service-page-cta">
+          <div>
+            <span className="section-kicker">Have a project in mind?</span>
+            <h2>Turn your process into practical software.</h2>
+          </div>
+          <a className="button button-primary" href="/quote.html">
+            Start a conversation <span aria-hidden="true">→</span>
+          </a>
+        </section>
       </main>
 
-      <footer className="footer service-page-footer">
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Rainbow</span>
-          <a href="/">Back to home ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

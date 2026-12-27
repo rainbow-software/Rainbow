@@ -1,9 +1,9 @@
 import heroImage from './assets/hero.png';
 import rainbowLogo from './assets/rainbow-logo.png';
-import rainbowSymbol from './assets/rainbow-symbol.png';
 import './App.css';
 import { useEffect, useState } from 'react';
 import { COMPANY } from './company.js';
+import SiteFooter from './SiteFooter.jsx';
 
 const SERVICES = [
   {
@@ -35,7 +35,7 @@ const REASONS = [
 ];
 
 const STATS = [
-  ['2027', 'Founded'],
+  ['2026', 'Founded'],
   ['100%', 'Customer focused'],
   ['One', 'Team for all technology'],
 ];
@@ -131,7 +131,7 @@ function Icon({ name, size = 24 }) {
     support: (
       <>
         <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
-        <path d="H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6H4M18 13h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2ZM16 19c0 1.1-.9 2-2 2h-3" />
+        <path d="M6 13H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6ZM18 13h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6ZM18 19c0 1.1-.9 2-2 2h-3" />
       </>
     ),
     partner: (
@@ -180,14 +180,16 @@ export default function App() {
   const [detail, setDetail] = useState(null);
   const [logoClick, setLogoClick] = useState(0);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useEffect(() => {
-    if (!detail && !projectsOpen) return undefined;
+    if (!detail && !projectsOpen && !feedbackOpen) return undefined;
 
     function closeOnEscape(event) {
       if (event.key === 'Escape') {
         setDetail(null);
         setProjectsOpen(false);
+        setFeedbackOpen(false);
       }
     }
 
@@ -197,23 +199,27 @@ export default function App() {
       document.removeEventListener('keydown', closeOnEscape);
       document.body.style.overflow = '';
     };
-  }, [detail, projectsOpen]);
+  }, [detail, projectsOpen, feedbackOpen]);
 
   return (
     <div className="site" id="top">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label={`${c.name} home`} onClick={() => setLogoClick((count) => count + 1)}>
           <img key={logoClick} className="brand-logo logo-click" src={rainbowLogo} alt="Rainbow Software" />
         </a>
         <div className="nav-links">
           <a href="#services">Services</a>
-          <button className="nav-projects" type="button" onClick={() => setProjectsOpen(true)}>Portfolio / Clients</button>
+          <button className="nav-feedback" type="button" onClick={() => setFeedbackOpen(true)}>Feedback</button>
+          <button className="nav-projects" type="button" onClick={() => setProjectsOpen(true)}>
+            <span className="nav-projects-desktop">Portfolio / Clients</span>
+            <span className="nav-projects-mobile">Projects</span>
+          </button>
           <a href="#about">About us</a>
-          <a className="nav-button" href="/quote.html">Get in touch</a>
         </div>
       </nav>
 
-      <main>
+      <main id="main-content">
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> Technology made simple</div>
@@ -248,6 +254,44 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {feedbackOpen && (
+          <div
+            className="projects-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setFeedbackOpen(false);
+            }}
+          >
+            <section className="projects-dialog feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+              <div className="projects-dialog-header">
+                <div className="testimonial-heading">
+                  <span className="section-kicker">Client feedback</span>
+                  <h2 id="feedback-title">Trusted for dependable <em>service.</em></h2>
+                </div>
+                <button
+                  type="button"
+                  className="projects-close"
+                  onClick={() => setFeedbackOpen(false)}
+                  aria-label="Close client feedback"
+                  autoFocus
+                >
+                  ×
+                </button>
+              </div>
+              <div className="testimonial-grid">
+                {TESTIMONIALS.map(([title, quote, customer]) => (
+                  <article className="testimonial-card" key={title}>
+                    <div className="quote-mark" aria-hidden="true">“</div>
+                    <h3>{title}</h3>
+                    <p>{quote}</p>
+                    <strong>{customer}</strong>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
 
         <section className="projects section" id="projects">
           <div className="section-heading">
@@ -349,7 +393,7 @@ export default function App() {
               Founded in {c.year} in {c.city}, {c.name} provides technology solutions to
               {' '}{c.customers}. Our goal is to make technology simple, reliable and affordable.
             </p>
-            <a className="text-link" href="#contact">Meet your technology partner <span>→</span></a>
+            <a className="text-link" href="/quote.html">Meet your technology partner <span>→</span></a>
           </div>
         </section>
 
@@ -373,23 +417,6 @@ export default function App() {
                 <span>{number}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="testimonials section">
-          <div className="testimonial-heading">
-            <span className="section-kicker">Client feedback</span>
-            <h2>Trusted for dependable <em>service.</em></h2>
-          </div>
-          <div className="testimonial-grid">
-            {TESTIMONIALS.map(([title, quote, customer]) => (
-              <article className="testimonial-card" key={title}>
-                <div className="quote-mark" aria-hidden="true">“</div>
-                <h3>{title}</h3>
-                <p>{quote}</p>
-                <strong>{customer}</strong>
               </article>
             ))}
           </div>
@@ -459,26 +486,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="contact-section section" id="contact" aria-labelledby="contact-title">
-          <div className="contact-copy">
-            <span className="section-kicker">Start a project</span>
-            <h2 id="contact-title">Let’s talk <em>technology.</em></h2>
-            <p>Tell us what you need, and we will suggest the right solution.</p>
-            <small className="contact-response">Quick response · Clear guidance · No-obligation quote</small>
-            <div className="contact-quick-links">
-              <a href={`mailto:${c.email}`}>
-                <span className="quick-icon" aria-hidden="true">@</span>
-                <div><small>Email us</small><strong>{c.email}</strong></div>
-              </a>
-              {c.phone && !c.phone.startsWith('[') && (
-                <a href={`tel:${c.phone}`}>
-                  <span className="quick-icon" aria-hidden="true">☎</span>
-                  <div><small>Call us</small><strong>{c.phone}</strong></div>
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
         {projectsOpen && (
           <div className="projects-backdrop" role="presentation" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setProjectsOpen(false);
@@ -532,8 +539,8 @@ export default function App() {
                   <li key={point}><span aria-hidden="true">✓</span>{point}</li>
                 ))}
               </ul>
-              <a className="detail-cta" href="#contact" onClick={() => setDetail(null)}>
-                Enquire about this <span>→</span>
+              <a className="detail-cta" href="/quote.html" onClick={() => setDetail(null)}>
+                Contact us about this <span>→</span>
               </a>
             </div>
           </div>
@@ -545,41 +552,13 @@ export default function App() {
           <span aria-hidden="true">@</span>
           <strong>Email</strong>
         </a>
-        <a href="#contact" aria-label="Open the enquiry form">
+        <a href="/quote.html" aria-label="View contact details">
           <span aria-hidden="true">↗</span>
-          <strong>Enquire</strong>
+          <strong>Contact</strong>
         </a>
       </div>
 
-      <footer className="footer">
-        <div className="footer-main">
-          <div>
-            <a className="brand footer-brand" href="#top" onClick={() => setLogoClick((count) => count + 1)}>
-              <img key={`footer-${logoClick}`} className="footer-symbol logo-click" src={rainbowSymbol} alt="" />
-              <span>{c.name}</span>
-            </a>
-            <p>Better technology, made easier.</p>
-          </div>
-          <div className="contact-block">
-            <span className="footer-label">Contact</span>
-            <address>
-              <p><span className="footer-contact-icon" aria-hidden="true">⌖</span><span>{c.address}</span></p>
-              {c.phone && !c.phone.startsWith('[') && (
-                <a href={`tel:${c.phone}`}><span className="footer-contact-icon" aria-hidden="true">☎</span><span>{c.phone}</span></a>
-              )}
-              <a href={`mailto:${c.email}`}><span className="footer-contact-icon" aria-hidden="true">@</span><span>{c.email}</span></a>
-              <p><span className="footer-contact-icon" aria-hidden="true">◷</span><span>{c.hours}</span></p>
-            </address>
-          </div>
-          <a className="footer-cta" href={`mailto:${c.email}`}>
-            Start a conversation <span>↗</span>
-          </a>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {c.name}</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

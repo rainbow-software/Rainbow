@@ -3,7 +3,9 @@
   min-height: 330px;
   margin: 0 auto;
   padding: 64px 48px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 48px;
   align-items: center;
   border-radius: 24px;
   background:
@@ -14,6 +16,32 @@
 
 .service-page-hero-copy {
   max-width: 700px;
+}
+
+.service-page-hero-summary {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  border: 1px solid rgba(108, 99, 217, .16);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(108, 99, 217, .22), transparent 30%),
+    linear-gradient(145deg, #fff, #f3f2ff);
+  box-shadow: 0 20px 42px rgba(16, 32, 58, .08);
+}
+
+.service-page-hero-summary strong {
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.service-page-hero-summary span {
+  margin-top: 8px;
+  color: #647087;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .service-page-hero h1 {
@@ -127,11 +155,39 @@
   transform: translateY(-50%);
 }
 
-.service-page-footer {
-  padding-top: 22px;
+.service-page-cta {
+  max-width: 1180px;
+  margin: 0 auto 64px;
+  padding: 38px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(108, 99, 217, .13), transparent 26%),
+    #f7f8fc;
+}
+
+.service-page-cta h2 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--navy);
+  font-size: 38px;
+  line-height: 1.08;
+  letter-spacing: -2px;
 }
 
 @media (max-width: 900px) {
+  .service-page-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .service-page-hero-summary {
+    min-height: 140px;
+  }
+
   .service-page-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -147,12 +203,19 @@
     bottom: -20px;
     transform: translateX(50%);
   }
+
+  .service-page-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
 }
 
 @media (max-width: 640px) {
   .service-page-hero {
     min-height: 300px;
-    padding: 44px 24px;
+    padding: 44px 24px 24px;
+    gap: 24px;
   }
 
   .service-page-hero h1 {
@@ -178,4 +241,14 @@
   .service-page-workflow {
     grid-template-columns: 1fr;
   }
+
+  .service-page-cta {
+    margin: 0 20px 44px;
+    padding: 28px 24px;
+  }
+
+  .service-page-cta h2 {
+    font-size: 32px;
+  }
+
 }

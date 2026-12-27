@@ -6,17 +6,26 @@
 }
 
 .quote-page-main {
-  width: min(100% - 40px, 720px);
+  width: min(100% - 40px, 1040px);
   margin: 0 auto;
   padding: 64px 0 80px;
 }
 
-.quote-page-heading {
-  margin-bottom: 28px;
-  text-align: center;
+.quote-page-layout {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 44px;
+  border: 1px solid #e2e5f0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 24px 60px rgba(16, 24, 45, .11);
 }
 
-.quote-page-heading h1 {
+.quote-page-copy {
+  padding: 0;
+}
+
+.quote-page-copy h1 {
   margin: 0;
   color: var(--navy);
   font-size: clamp(42px, 7vw, 62px);
@@ -24,106 +33,49 @@
   letter-spacing: -3px;
 }
 
-.quote-page-heading p {
+.quote-page-copy > p {
   margin: 14px 0 0;
   color: #59657a;
   font-size: 17px;
   line-height: 1.6;
 }
 
-.contact-form.quote-form {
-  max-width: none;
-  justify-self: stretch;
-  gap: 14px;
-  padding: 28px;
-  border: 1px solid #e2e5f0;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 24px 60px rgba(16, 24, 45, .11);
-}
-
-.quote-form .form-heading {
-  min-height: 44px;
-  padding-bottom: 14px;
-  border-color: #e8eaf2;
-}
-
-.quote-form .form-heading span {
-  color: var(--navy);
-  font-size: 16px;
-}
-
-.quote-form .form-heading span::before {
-  background: var(--purple);
-  box-shadow: 0 0 0 4px rgba(108, 99, 217, .12);
-}
-
-.quote-form .form-heading small {
-  color: #68738a;
-  font-size: 12px;
-}
-
-.contact-form.quote-form label {
-  gap: 6px;
+.quote-page-copy ul {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: #344158;
-  font-size: 13px;
-}
-
-.quote-form input,
-.quote-form select,
-.quote-form textarea {
-  border: 1px solid #dfe3ed;
-  border-radius: 9px;
-  color: var(--navy);
-  background: #fbfcff;
-}
-
-.quote-form input,
-.quote-form select {
-  height: 46px;
-  padding: 0 12px;
-}
-
-.quote-form textarea {
-  min-height: 120px;
-  padding: 12px;
-}
-
-.quote-form input::placeholder,
-.quote-form textarea::placeholder {
-  color: #929bad;
-}
-
-.quote-form input:focus,
-.quote-form select:focus,
-.quote-form textarea:focus {
-  border-color: var(--purple);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(108, 99, 217, .12);
-}
-
-.quote-form button {
-  min-height: 48px;
-  margin-top: 2px;
-  justify-content: center;
-  gap: 12px;
-  background: linear-gradient(135deg, #6c63d9, #5047bd);
+  list-style: none;
+  color: #465269;
   font-size: 14px;
+  font-weight: 700;
 }
 
-.quote-form .form-success {
-  border-color: #bfe8d0;
-  color: #247447;
-  background: #effaf3;
+.quote-page-copy li span {
+  margin-right: 8px;
+  color: var(--purple);
 }
 
-.quote-form .form-error {
-  border-color: #f1c4c4;
-  color: #9d2e2e;
-  background: #fff2f2;
+.quote-page-copy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.quote-email-link {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #6c63d9, #5047bd);
+  box-shadow: 0 10px 24px rgba(108, 99, 217, .2);
+}
+
+.quote-phone-link {
+  margin-left: 18px;
+  color: var(--purple-dark);
 }
 
 @media (max-width: 640px) {
@@ -131,12 +83,15 @@
     padding-top: 44px;
   }
 
-  .contact-form.quote-form {
-    gap: 12px;
-    padding: 20px;
+  .quote-page-copy {
+    padding: 0;
   }
 
-  .quote-form .form-heading small {
-    display: none;
+  .quote-page-layout {
+    padding: 28px 24px;
+  }
+
+  .quote-phone-link {
+    margin: 14px 0 0;
   }
 }

@@ -1,10 +1,10 @@
 export const COMPANY = {
   name: 'Rainbow',
-  year: '[2027]',
-  city: '[chennai]',
-  customers: '[software and hardware customers]',
-  address: '[full address]',
-  phone: '[phone number]',
-  email: '[asterexplorer@gmail.com]',
-  hours: '[days and times]',
+  year: '2026',
+  city: 'Chennai',
+  customers: 'businesses, schools and offices',
+  address: '',
+  phone: '',
+  email: 'asterexplorer@gmail.com',
+  hours: '',
 };
