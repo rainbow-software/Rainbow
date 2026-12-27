@@ -1,3 +1,7 @@
-import express from 'express';
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
+const { app, start } = require('./server');
+
+if (require.main === module) {
+  start();
+}
+
+module.exports = { app, start };

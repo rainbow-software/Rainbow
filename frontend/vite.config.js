@@ -6,12 +6,22 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   server: {
     proxy: {
-      '/api': 'http://localhost:5000',
+      '/api': 'http://localhost:8000',
     },
   },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
+  },
+  build: {
+    rolldownOptions: {
+      input: {
+        main: 'index.html',
+        businessSoftware: 'business-software.html',
+        businessHardware: 'business-hardware.html',
+        quote: 'quote.html',
+      },
+    },
   },
   plugins: [
     react(),
