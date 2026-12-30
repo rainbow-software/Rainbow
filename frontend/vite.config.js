@@ -13,6 +13,16 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
+  build: {
+    rolldownOptions: {
+      input: {
+        main: 'index.html',
+        businessSoftware: 'business-software.html',
+        businessHardware: 'business-hardware.html',
+        quote: 'quote.html',
+      },
+    },
+  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })

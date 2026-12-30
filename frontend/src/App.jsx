@@ -1,49 +1,41 @@
 import heroImage from './assets/hero.png';
 import rainbowLogo from './assets/rainbow-logo.png';
-import rainbowSymbol from './assets/rainbow-symbol.png';
 import './App.css';
 import { useEffect, useState } from 'react';
-
-const COMPANY = {
-  name: 'Rainbow',
-  year: '[2027]',
-  city: '[chennai]',
-  customers: '[software and hardware customers]',
-  address: '[full address]',
-  phone: '[phone number]',
-  email: '[asterexplorer@gmail.com]',
-  hours: '[days and times]',
-};
+import { COMPANY } from './company.js';
+import SiteFooter from './SiteFooter.jsx';
 
 const SERVICES = [
   {
-    title: 'Software solutions',
-    description: 'Digital tools shaped around the way your business works.',
+    title: 'Software',
+    description: 'Websites, mobile apps and business software built around the way you work.',
     icon: 'code',
+    href: '/business-software.html',
     items: ['Custom business applications', 'Websites and mobile apps', 'Billing and inventory software'],
   },
   {
-    title: 'Hardware solutions',
-    description: 'Reliable equipment, networks and infrastructure in one place.',
+    title: 'Hardware',
+    description: 'Computers, networking and security equipment, supplied and installed.',
     icon: 'hardware',
+    href: '/business-hardware.html',
     items: ['Desktops, laptops and servers', 'Networking and CCTV', 'Office IT setup'],
   },
   {
-    title: 'Support & maintenance',
-    description: 'Friendly, responsive support that keeps everything running.',
+    title: 'Support',
+    description: 'Repairs, maintenance and help when something stops working.',
     icon: 'support',
     items: ['Repairs and upgrades', 'Troubleshooting', 'Annual maintenance contracts'],
   },
 ];
 
 const REASONS = [
-  ['One trusted partner', 'Software and hardware managed by a single, accountable team.', 'partner'],
-  ['Built around you', 'Practical solutions designed for your needs and your budget.', 'target'],
-  ['Support that stays', 'Help after installation, with long-term maintenance included.', 'shield'],
+  ['One team', 'For both software and hardware.', 'partner'],
+  ['Solutions planned around you', 'Built for your needs and budget.', 'target'],
+  ['Clear pricing', 'Support after delivery.', 'shield'],
 ];
 
 const STATS = [
-  ['2027', 'Founded'],
+  ['2026', 'Founded'],
   ['100%', 'Customer focused'],
   ['One', 'Team for all technology'],
 ];
@@ -72,12 +64,6 @@ const PROCESS = [
 ];
 
 const DETAIL_DATA = {
-  software: {
-    eyebrow: 'Software solutions',
-    title: 'Digital tools built around your business',
-    description: 'We plan, design and deliver practical applications that reduce manual work and keep your team connected.',
-    points: ['Requirements and workflow discovery', 'Custom web and mobile applications', 'Billing, inventory and reporting tools', 'Training and ongoing improvements'],
-  },
   hardware: {
     eyebrow: 'Hardware solutions',
     title: 'Reliable technology for everyday work',
@@ -145,7 +131,7 @@ function Icon({ name, size = 24 }) {
     support: (
       <>
         <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
-        <path d="H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6H4M18 13h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2ZM16 19c0 1.1-.9 2-2 2h-3" />
+        <path d="M6 13H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6ZM18 13h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-6ZM18 19c0 1.1-.9 2-2 2h-3" />
       </>
     ),
     partner: (
@@ -191,18 +177,19 @@ function Icon({ name, size = 24 }) {
 export default function App() {
   const c = COMPANY;
   const [activeFaq, setActiveFaq] = useState(0);
-  const [sent, setSent] = useState(false);
   const [detail, setDetail] = useState(null);
   const [logoClick, setLogoClick] = useState(0);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useEffect(() => {
-    if (!detail && !projectsOpen) return undefined;
+    if (!detail && !projectsOpen && !feedbackOpen) return undefined;
 
     function closeOnEscape(event) {
       if (event.key === 'Escape') {
         setDetail(null);
         setProjectsOpen(false);
+        setFeedbackOpen(false);
       }
     }
 
@@ -212,48 +199,41 @@ export default function App() {
       document.removeEventListener('keydown', closeOnEscape);
       document.body.style.overflow = '';
     };
-  }, [detail, projectsOpen]);
-
-  function submitContact(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Website enquiry: ${form.get('service') || 'Technology support'}`);
-    const body = encodeURIComponent(
-      `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nService: ${form.get('service') || 'Not selected'}\n\n${form.get('message')}`
-    );
-    setSent(true);
-    window.location.href = `mailto:${c.email}?subject=${subject}&body=${body}`;
-  }
+  }, [detail, projectsOpen, feedbackOpen]);
 
   return (
     <div className="site" id="top">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label={`${c.name} home`} onClick={() => setLogoClick((count) => count + 1)}>
           <img key={logoClick} className="brand-logo logo-click" src={rainbowLogo} alt="Rainbow Software" />
         </a>
         <div className="nav-links">
           <a href="#services">Services</a>
-          <button className="nav-projects" type="button" onClick={() => setProjectsOpen(true)}>Projects</button>
+          <button className="nav-feedback" type="button" onClick={() => setFeedbackOpen(true)}>Feedback</button>
+          <button className="nav-projects" type="button" onClick={() => setProjectsOpen(true)}>
+            <span className="nav-projects-desktop">Portfolio / Clients</span>
+            <span className="nav-projects-mobile">Projects</span>
+          </button>
           <a href="#about">About us</a>
-          <a className="nav-button" href="#contact">Get in touch</a>
         </div>
       </nav>
 
-      <main>
+      <main id="main-content">
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> Technology made simple</div>
-            <h1>Software and hardware that <em>work together.</em></h1>
+            <h1>Software and hardware solutions, <em>under one roof</em></h1>
             <p>
-              We plan, supply, install and support technology for businesses,
-              schools and individuals—all in one place.
+              Rainbow helps businesses build, equip and support their technology,
+              so you can focus on your work.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#contact">
-                Get a free quote
+              <a className="button button-primary" href="/quote.html">
+                Get a Quote
                 <span aria-hidden="true">→</span>
               </a>
-              <a className="button button-text" href="#services">Explore services</a>
+              <a className="button button-text" href="/quote.html">Contact Us</a>
             </div>
             <div className="hero-reassurance" aria-label="Response information">
               <span><b>✓</b> Clear advice</span>
@@ -274,6 +254,44 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {feedbackOpen && (
+          <div
+            className="projects-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setFeedbackOpen(false);
+            }}
+          >
+            <section className="projects-dialog feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+              <div className="projects-dialog-header">
+                <div className="testimonial-heading">
+                  <span className="section-kicker">Client feedback</span>
+                  <h2 id="feedback-title">Trusted for dependable <em>service.</em></h2>
+                </div>
+                <button
+                  type="button"
+                  className="projects-close"
+                  onClick={() => setFeedbackOpen(false)}
+                  aria-label="Close client feedback"
+                  autoFocus
+                >
+                  ×
+                </button>
+              </div>
+              <div className="testimonial-grid">
+                {TESTIMONIALS.map(([title, quote, customer]) => (
+                  <article className="testimonial-card" key={title}>
+                    <div className="quote-mark" aria-hidden="true">“</div>
+                    <h3>{title}</h3>
+                    <p>{quote}</p>
+                    <strong>{customer}</strong>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
 
         <section className="projects section" id="projects">
           <div className="section-heading">
@@ -305,8 +323,8 @@ export default function App() {
         <section className="services section" id="services">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">What we do</span>
-              <h2>Everything you need, <em>one team.</em></h2>
+              <span className="section-kicker">Services</span>
+              <h2>What we do</h2>
             </div>
             <p>From the first idea to ongoing support, we make technology feel straightforward.</p>
           </div>
@@ -327,14 +345,24 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  className="card-detail-button"
-                  type="button"
-                  onClick={() => setDetail(DETAIL_DATA[index === 0 ? 'software' : index === 1 ? 'hardware' : 'support'])}
-                  aria-label={`Learn more about ${service.title}`}
-                >
-                  Learn more <span aria-hidden="true">→</span>
-                </button>
+                {service.href ? (
+                  <a
+                    className="card-detail-button"
+                    href={service.href}
+                    aria-label={`Learn more about ${service.title}`}
+                  >
+                    Learn more <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <button
+                    className="card-detail-button"
+                    type="button"
+                    onClick={() => setDetail(DETAIL_DATA.support)}
+                    aria-label={`Learn more about ${service.title}`}
+                  >
+                    Learn more <span aria-hidden="true">→</span>
+                  </button>
+                )}
               </article>
             ))}
           </div>
@@ -342,8 +370,7 @@ export default function App() {
 
         <section className="why section">
           <div className="why-heading">
-            <span className="section-kicker">Why {c.name}</span>
-            <h2>Simple service.<br /><em>Serious support.</em></h2>
+            <h2>Why {c.name}</h2>
           </div>
           <div className="reason-grid">
             {REASONS.map(([title, text, icon]) => (
@@ -366,7 +393,7 @@ export default function App() {
               Founded in {c.year} in {c.city}, {c.name} provides technology solutions to
               {' '}{c.customers}. Our goal is to make technology simple, reliable and affordable.
             </p>
-            <a className="text-link" href="#contact">Meet your technology partner <span>→</span></a>
+            <a className="text-link" href="/quote.html">Meet your technology partner <span>→</span></a>
           </div>
         </section>
 
@@ -390,23 +417,6 @@ export default function App() {
                 <span>{number}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="testimonials section">
-          <div className="testimonial-heading">
-            <span className="section-kicker">Client feedback</span>
-            <h2>Trusted for dependable <em>service.</em></h2>
-          </div>
-          <div className="testimonial-grid">
-            {TESTIMONIALS.map(([title, quote, customer]) => (
-              <article className="testimonial-card" key={title}>
-                <div className="quote-mark" aria-hidden="true">“</div>
-                <h3>{title}</h3>
-                <p>{quote}</p>
-                <strong>{customer}</strong>
               </article>
             ))}
           </div>
@@ -476,57 +486,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="contact-section section" id="contact" aria-label="Contact form">
-          <div className="contact-copy">
-            <span className="section-kicker">Start a project</span>
-            <h2>Let’s talk <em>technology.</em></h2>
-            <p>Tell us what you need. We’ll help you find the right solution.</p>
-            <small className="contact-response">Quick response · Clear guidance · No-obligation quote</small>
-            <div className="contact-quick-links">
-              <a href={`mailto:${c.email}`}>
-                <span className="quick-icon" aria-hidden="true">@</span>
-                <div><small>Email us</small><strong>{c.email}</strong></div>
-              </a>
-              {c.phone && !c.phone.startsWith('[') && (
-                <a href={`tel:${c.phone}`}>
-                  <span className="quick-icon" aria-hidden="true">☎</span>
-                  <div><small>Call us</small><strong>{c.phone}</strong></div>
-                </a>
-              )}
-            </div>
-          </div>
-          <form className="contact-form" onSubmit={submitContact}>
-            <div className="form-heading">
-              <span>Send an enquiry</span>
-              <small>We’ll help you find the right solution</small>
-            </div>
-            <div className="form-row">
-              <label>
-                Name
-                <input type="text" name="name" placeholder="Your name" required />
-              </label>
-              <label>
-                Email
-                <input type="email" name="email" placeholder="you@example.com" required />
-              </label>
-            </div>
-            <label>
-              What can we help with?
-              <select name="service" defaultValue="">
-                <option value="" disabled>Select a service</option>
-                <option>Software solutions</option>
-                <option>Hardware solutions</option>
-                <option>Support and maintenance</option>
-              </select>
-            </label>
-            <label>
-              Message
-              <textarea name="message" rows="3" placeholder="Your requirements" required />
-            </label>
-            <button type="submit">Send enquiry <span>→</span></button>
-            {sent && <p className="form-success" role="status">Opening your email app with the enquiry prepared.</p>}
-          </form>
-        </section>
         {projectsOpen && (
           <div className="projects-backdrop" role="presentation" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setProjectsOpen(false);
@@ -580,8 +539,8 @@ export default function App() {
                   <li key={point}><span aria-hidden="true">✓</span>{point}</li>
                 ))}
               </ul>
-              <a className="detail-cta" href="#contact" onClick={() => setDetail(null)}>
-                Enquire about this <span>→</span>
+              <a className="detail-cta" href="/quote.html" onClick={() => setDetail(null)}>
+                Contact us about this <span>→</span>
               </a>
             </div>
           </div>
@@ -593,41 +552,13 @@ export default function App() {
           <span aria-hidden="true">@</span>
           <strong>Email</strong>
         </a>
-        <a href="#contact" aria-label="Open the enquiry form">
+        <a href="/quote.html" aria-label="View contact details">
           <span aria-hidden="true">↗</span>
-          <strong>Enquire</strong>
+          <strong>Contact</strong>
         </a>
       </div>
 
-      <footer className="footer">
-        <div className="footer-main">
-          <div>
-            <a className="brand footer-brand" href="#top" onClick={() => setLogoClick((count) => count + 1)}>
-              <img key={`footer-${logoClick}`} className="footer-symbol logo-click" src={rainbowSymbol} alt="" />
-              <span>{c.name}</span>
-            </a>
-            <p>Better technology, made easier.</p>
-          </div>
-          <div className="contact-block">
-            <span className="footer-label">Contact</span>
-            <address>
-              <p><span className="footer-contact-icon" aria-hidden="true">⌖</span><span>{c.address}</span></p>
-              {c.phone && !c.phone.startsWith('[') && (
-                <a href={`tel:${c.phone}`}><span className="footer-contact-icon" aria-hidden="true">☎</span><span>{c.phone}</span></a>
-              )}
-              <a href={`mailto:${c.email}`}><span className="footer-contact-icon" aria-hidden="true">@</span><span>{c.email}</span></a>
-              <p><span className="footer-contact-icon" aria-hidden="true">◷</span><span>{c.hours}</span></p>
-            </address>
-          </div>
-          <a className="footer-cta" href={`mailto:${c.email}`}>
-            Start a conversation <span>↗</span>
-          </a>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {c.name}</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
